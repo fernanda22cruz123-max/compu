@@ -1,0 +1,24 @@
+{
+  "name": "paginaweb2",
+  "version": "1.0.0",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node backend/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "gsap": "^3.13.0",
+    "multer": "^2.0.2",
+    "mysql2": "^3.15.0",
+    "node-fetch": "^3.3.2",
+    "twilio": "^5.9.0"
+  },
+  "description": ""
+}

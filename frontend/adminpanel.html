@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Compu Play — Panel Administrador</title>
+
+  <link rel="stylesheet" href="css/adminpanel.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ENCABEZADO -->
+  <header class="topbar">
+    <div class="brand">
+      <img src="img/compu1.png" alt="Compu Play" class="logo">
+      <span>Compu Play — Panel Administrador</span>
+    </div>
+    <div class="actions">
+      <button id="logout" class="btn btn-outline" type="button">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- PANEL IZQUIERDO -->
+    <section class="panel-left">
+      <h2>Gestión de contenido</h2>
+
+      <!-- PRODUCTOS -->
+      <div class="card">
+        <h3>Productos</h3>
+
+        <form id="formProductos" enctype="multipart/form-data" onsubmit="updateProducts(); return false;">
+          <div id="productsContainer"></div>
+
+          <button class="btn btn-primary" type="submit">Guardar Productos</button>
+        </form>
+      </div>
+
+      <!-- DESCUENTO -->
+      <div class="card">
+        <h3>Descuento</h3>
+
+        <form id="formDescuento" enctype="multipart/form-data" onsubmit="updateDiscount(); return false;">
+
+          <label>Título:</label>
+          <input id="discountTitle" name="titulo" type="text">
+
+          <label>Texto del Botón:</label>
+          <input id="discountButton" name="boton_texto" type="text">
+
+          <label>Imagen:</label>
+          <input id="discountImage" name="imagen" type="file" accept="image/*">
+
+          <button class="btn btn-primary" type="submit">Guardar Descuento</button>
+        </form>
+
+      </div>
+
+      <!-- NOVEDADES -->
+      <div class="card">
+        <h3>Novedades</h3>
+
+        <form id="formNovedades" enctype="multipart/form-data" onsubmit="updateNews(); return false;">
+          <div id="newsContainer"></div>
+
+          <button class="btn btn-primary" type="submit">Guardar Novedades</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANEL DERECHO -->
+    <aside class="panel-right">
+      <h2>Vista previa rápida</h2>
+
+      <h3>Productos</h3>
+      <div id="previewProducts" class="products-preview-grid"></div>
+
+      <h3>Descuento</h3>
+      <div id="previewDiscount"></div>
+
+      <h3>Novedades</h3>
+      <div id="previewNews" class="products-preview-grid"></div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <small>Panel administrativo — Compu Play © 2025</small>
+  </footer>
+
+  <script src="js/adminpanel.js"></script>
+
+  <!-- CAMPOS DINÁMICOS -->
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    
+    /* PRODUCTOS (6 recuadros) */
+    const products = document.getElementById("productsContainer");
+    for (let i = 1; i <= 6; i++) {
+      products.innerHTML += `
+        <div class="product-edit">
+          <input id="prod${i}Title" name="title${i}" type="text" placeholder="Título del producto ${i}">
+          <textarea id="prod${i}Desc" name="desc${i}" rows="2" placeholder="Descripción del producto ${i}"></textarea>
+
+          <input id="prod${i}Price" name="precio${i}" type="text" placeholder="Precio del producto ${i}">
+
+          <input id="prod${i}Image" name="imagen${i}" type="file" accept="image/*">
+        </div>
+      `;
+    }
+
+    /* NOVEDADES (4 recuadros) */
+    const news = document.getElementById("newsContainer");
+    for (let i = 1; i <= 4; i++) {
+      news.innerHTML += `
+        <div class="product-edit">
+          <input id="new${i}Title" name="titulo${i}" type="text" placeholder="Título novedad ${i}">
+          <textarea id="new${i}Desc" name="descripcion${i}" rows="2" placeholder="Descripción novedad ${i}"></textarea>
+          <input id="new${i}Image" name="imagen${i}" type="file" accept="image/*">
+        </div>
+      `;
+    }
+
+  });
+  </script>
+
+</body>
+</html>

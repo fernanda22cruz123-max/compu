@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Iniciar sesión - Compu Play</title>
+
+  
+  <link rel="stylesheet" href="css/admin.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div class="page-bg">
+    <div class="image-overlay" aria-hidden="true"></div>
+
+    <main class="center-container">
+      <div class="card">
+        <div class="avatar-wrap">
+          <img src="img/compu1.png" alt="Compu Play" class="avatar" />
+        </div>
+
+        <h1 class="site-title">Compu Play</h1>
+
+        <form id="loginForm" class="login-form" autocomplete="off" novalidate>
+          <div class="input-row">
+            <span class="input-icon">👤</span>
+            <input id="username" type="text" placeholder="Usuario" required />
+          </div>
+
+          <div class="input-row">
+            <span class="input-icon">🔒</span>
+            <input id="password" type="password" placeholder="Contraseña" required />
+          </div>
+
+          <button type="submit" class="btn-login">Iniciar sesión</button>
+
+          <!-- Mensaje de error -->
+          <p id="error" class="error" aria-live="polite"></p>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
+

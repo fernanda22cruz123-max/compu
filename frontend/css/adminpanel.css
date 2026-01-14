@@ -1,0 +1,310 @@
+/* =========================================================
+                  ESTILOS GENERALES 
+========================================================= */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  background: radial-gradient(circle at top, #1e293b 0%, #0a0f1d 100%);
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* =========================================================
+                        TOPBAR
+========================================================= */
+.topbar {
+  background: rgba(30, 41, 59, 0.55);
+  backdrop-filter: blur(14px);
+  padding: 14px 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  box-shadow: 0 5px 25px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.15rem;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+}
+
+.brand .logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(56,189,248,0.5);
+}
+
+/* =========================================================
+                        BOTONES
+========================================================= */
+.btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  border: none;
+  transition: all 0.25s ease;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(56,189,248,0.45);
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 24px rgba(56,189,248,0.85);
+}
+
+.btn-outline {
+  background: rgba(56, 189, 248, 0.1);
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  box-shadow: 0 0 14px rgba(56,189,248,0.25) inset;
+}
+.btn-outline:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  box-shadow: 0 0 20px rgba(56,189,248,0.7);
+}
+
+/* =========================================================
+                     CONTENEDOR PRINCIPAL
+========================================================= */
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  padding: 24px;
+}
+
+/* =========================================================
+                       PANELES
+========================================================= */
+.panel-left, 
+.panel-right {
+  background: rgba(30, 41, 59, 0.45);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 26px;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 
+    0 10px 25px rgba(0, 0, 0, 0.5),
+    0 0 18px rgba(56,189,248,0.15);
+  transition: all .3s ease;
+}
+
+.panel-left:hover,
+.panel-right:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 15px 30px rgba(0,0,0,0.6),
+    0 0 25px rgba(56,189,248,0.4);
+}
+
+.panel-left h2, 
+.panel-right h2 {
+  color: #38bdf8;
+  border-bottom: 2px solid rgba(56,189,248,0.5);
+  padding-bottom: 12px;
+  margin-bottom: 24px;
+  font-size: 1.35rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 8px rgba(56,189,248,0.7);
+}
+
+/* =========================================================
+                        CARDS
+========================================================= */
+.card {
+  background: rgba(51, 65, 85, 0.45);
+  backdrop-filter: blur(16px);
+  padding: 22px;
+  border-radius: 18px;
+  margin-bottom: 26px;
+  border: 1px solid rgba(255,255,255,0.07);
+  box-shadow: 
+    0 6px 18px rgba(0,0,0,0.5),
+    0 0 12px rgba(56,189,248,0.18);
+  transition: all .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 10px 28px rgba(0,0,0,0.6),
+    0 0 20px rgba(56,189,248,0.35);
+}
+
+.card h3 {
+  color: #38bdf8;
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+  text-shadow: 0 0 6px rgba(56,189,248,0.8);
+}
+
+/* =========================================================
+                 INPUTS Y TEXTAREAS
+========================================================= */
+label {
+  display: block;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+  margin-top: 14px;
+}
+
+input, 
+textarea {
+  width: 100%;
+  background: rgba(71, 85, 105, 0.35);
+  backdrop-filter: blur(10px);
+  color: #f1f5f9;
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 13px;
+  margin-top: 6px;
+  font-size: 1rem;
+  transition: all .3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #38bdf8;
+  box-shadow:
+    0 0 10px rgba(56,189,248,0.8),
+    0 0 18px rgba(56,189,248,0.25);
+}
+
+/* =========================================================
+                 GRID PREVIEW PRODUCTOS 
+========================================================= */
+.products-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 22px;
+}
+
+.product {
+  background: rgba(30, 41, 59, 0.45);
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 
+    0 6px 20px rgba(0,0,0,0.45),
+    0 0 12px rgba(56,189,248,0.2);
+  transition: all .3s ease;
+}
+
+/* =========================================================
+        🔥 IMÁGENES CENTRADAS + MISMO TAMAÑO
+========================================================= */
+.product img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  margin: 0 auto 12px auto;
+  display: block;
+  box-shadow: 0 0 12px rgba(56,189,248,0.3);
+}
+
+.product strong {
+  font-size: 1rem;
+  color: #fff;
+}
+
+.product p {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* =========================================================
+                     PIE DE PÁGINA
+========================================================= */
+.footer {
+  text-align: center;
+  color: #94a3b8;
+  padding: 22px;
+  font-size: 0.9rem;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(56,189,248,0.2);
+  margin-top: 28px;
+}
+
+
+/* =========================================================
+      RECUADRO PARA PREVIEW DE DESCUENTO (CORREGIDO)
+========================================================= */
+#previewDiscount {
+  background: rgba(30, 41, 59, 0.45);
+  padding: 16px;
+  border-radius: 16px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  box-shadow: 
+    0 6px 20px rgba(0,0,0,0.45),
+    0 0 12px rgba(56,189,248,0.2);
+  transition: all .3s ease;
+  max-width: 250px;
+  margin-bottom: 20px;
+}
+
+/* =========================================================
+      🔥 IMAGEN DEL DESCUENTO TAMBIÉN CENTRADA
+========================================================= */
+#previewDiscount img {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 14px;
+  margin: 0 auto 12px auto;
+  display: block;
+  box-shadow: 0 0 12px rgba(56,189,248,0.3);
+}
+
+#previewDiscount strong {
+  font-size: 1rem;
+  color: #fff;
+}
+
+#previewDiscount p {
+  color: #cbd5e1;
+  font-size: 0.9rem;
+  margin-top: 6px;
+}
+
+/* =========================================================
+               BREAKPOINTS PARA DESKTOP
+========================================================= */
+@media (min-width: 900px) {
+  .container {
+    flex-direction: row;
+  }
+
+  .panel-left, 
+  .panel-right {
+    width: 48%;
+  }
+
+  .brand {
+    font-size: 1.25rem;
+  }
+}
